@@ -193,6 +193,22 @@ def frescura():
     if p.exists():
         fechas = pd.read_csv(p, usecols=["arca_fecha_consulta"], dtype=str)["arca_fecha_consulta"].dropna()
         consulta = fechas.max() if len(fechas) else None
+
+    # "ultima_carga" (reloj TÉCNICO: ¿corrió el proceso?) NO puede salir de
+    # max(arca_fecha_consulta): con ~53.000 CUIT, 8.000 por corrida y
+    # REFRESH_DIAS=15 en run_constancias.py, el padrón completo se barre en
+    # ~7 días y después quedan ~8 días en los que el job corre bien pero no
+    # tiene ningún CUIT nuevo para consultar (todo "cache_vigente"). En esos
+    # días max(arca_fecha_consulta) queda congelado y, si se lo usara acá,
+    # "constancias" aparecía como atrasado_tecnico aunque el proceso nunca
+    # falló. run_constancias.py ahora escribe constancias_ultima_ejecucion.txt
+    # cada vez que termina una corrida sana (con o sin CUITs nuevos), y eso es
+    # lo que mide si el job efectivamente se está ejecutando.
+    ultima_carga = None
+    p_ejec = PROC_DIR / "constancias_ultima_ejecucion.txt"
+    if p_ejec.exists():
+        ultima_carga = p_ejec.read_text(encoding="utf-8").strip() or None
+
     return evaluar("decla", [
         {"id": "ddjj", "dato": "Declaraciones juradas", "fuente": "Oficina Anticorrupción (datos.jus.gob.ar)",
          "periodo": f"ejercicio {ejercicio}, consolidado al {consolidado}" if ejercicio else "sin dato",
@@ -200,7 +216,7 @@ def frescura():
          "frecuencia": "la fuente publica por ejercicio", "max_dias_periodo": 545},
         {"id": "constancias", "dato": "Constancias de inscripción", "fuente": "ARCA",
          "periodo": f"consultadas hasta {consulta}" if consulta else "sin dato",
-         "ultima_carga": consulta, "frecuencia": "diaria", "max_dias_carga": 3},
+         "ultima_carga": ultima_carga, "frecuencia": "diaria", "max_dias_carga": 3},
     ])
 
 

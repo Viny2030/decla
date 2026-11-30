@@ -49,6 +49,14 @@ PROC_DIR  = BASE_DIR / "data" / "processed"
 INPUT_CSV = PROC_DIR / "sujetos_obligados_clean.csv"
 OUT_CSV   = PROC_DIR / "constancias_arca.csv"          # completo: NO se sube al repo (domicilio, fecha de nacimiento)
 PUBLICO_CSV = PROC_DIR / "constancias_arca_publico.csv"  # subconjunto sin datos personales: es el que se publica
+MARCA_EJECUCION = PROC_DIR / "constancias_ultima_ejecucion.txt"  # fecha de la última corrida SANA
+                                                                   # (con o sin CUITs nuevos). /api/frescura la
+                                                                   # usa para "ultima_carga" en vez de
+                                                                   # max(arca_fecha_consulta): ese máximo queda
+                                                                   # congelado durante los días de REFRESH_DIAS
+                                                                   # en los que el job corre bien pero no tiene
+                                                                   # nada nuevo para consultar, y eso generaba
+                                                                   # falsos positivos de "atrasado_tecnico".
 
 # Columnas que se publican (lo mismo que ya devuelve /api/constancias/{cuit},
 # sin domicilio fiscal ni fecha de nacimiento)
@@ -301,6 +309,17 @@ def guardar_publico(df: pd.DataFrame) -> None:
              f"sin domicilio ni fecha de nacimiento)")
 
 
+def marcar_ejecucion_ok() -> None:
+    """Registra que el proceso completó una corrida sana (con o sin CUITs
+    nuevos para consultar). Separado de arca_fecha_consulta a propósito:
+    ese campo es la fecha del DATO (cuándo se consultó CADA CUIT) y queda
+    congelado durante los días de cache_vigente; esto es la fecha de la
+    ÚLTIMA VEZ QUE EL PROCESO CORRIÓ BIEN, que es lo que /api/frescura
+    necesita para distinguir "no hay nada nuevo que consultar" de
+    "el job está roto"."""
+    MARCA_EJECUCION.write_text(datetime.now().strftime("%Y-%m-%d"), encoding="utf-8")
+
+
 def main():
     if not INPUT_CSV.exists():
         log.error(f"No existe {INPUT_CSV} — corré primero la Fase 1 del pipeline")
@@ -324,6 +343,7 @@ def main():
     if not a_consultar:
         log.info("Nada para consultar — constancias_arca.csv ya está al día.")
         guardar_publico(cache.drop(columns=["_cuit_norm"], errors="ignore"))
+        marcar_ejecucion_ok()
         return
 
     prod    = os.getenv("ARCA_PROD", "0") == "1"
@@ -364,6 +384,8 @@ def main():
     if abortada:
         log.error("Corrida cortada por errores seguidos (se guardó lo consultado antes del corte).")
         sys.exit(3)
+
+    marcar_ejecucion_ok()
 
     log.info(f"\n{'='*50}")
     log.info(f"Total en {OUT_CSV.name}: {len(df_out)}")
