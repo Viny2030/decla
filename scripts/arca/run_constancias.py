@@ -49,17 +49,15 @@ PROC_DIR  = BASE_DIR / "data" / "processed"
 INPUT_CSV = PROC_DIR / "sujetos_obligados_clean.csv"
 OUT_CSV   = PROC_DIR / "constancias_arca.csv"          # completo: NO se sube al repo (domicilio, fecha de nacimiento)
 PUBLICO_CSV = PROC_DIR / "constancias_arca_publico.csv"  # subconjunto sin datos personales: es el que se publica
-# Fecha de la última corrida DEL PROCESO que terminó bien, haya o no CUITs
-# nuevos para consultar. Se usa en /api/frescura como "ultima_carga" en vez
-# de max(arca_fecha_consulta): con ~53.000 CUIT, 8.000 por corrida y
-# REFRESH_DIAS=15, el padrón completo se barre en ~7 días y después quedan
-# ~8 días en los que TODO está "cache_vigente" (nada nuevo para consultar).
-# En esos días max(arca_fecha_consulta) queda congelado en la fecha del
-# último CUIT consultado, y como eso superaba max_dias_carga=3, la corrida
-# se marcaba como "atrasado_tecnico" aunque el proceso corrió perfecto y
-# no tenía nada pendiente. Este archivo separa "¿corrió el proceso?" de
-# "¿hubo CUITs nuevos para consultar?", que son dos cosas distintas.
-MARCA_EJECUCION = PROC_DIR / "constancias_ultima_ejecucion.txt"
+MARCA_EJECUCION = PROC_DIR / "constancias_ultima_ejecucion.txt"  # fecha de la última corrida SANA
+                                                                   # (con o sin CUITs nuevos). /api/frescura la
+                                                                   # usa para "ultima_carga" en vez de
+                                                                   # max(arca_fecha_consulta): ese máximo queda
+                                                                   # congelado durante los días de REFRESH_DIAS
+                                                                   # en los que el job corre bien pero no tiene
+                                                                   # nada nuevo para consultar, y eso generaba
+                                                                   # falsos positivos de "atrasado_tecnico".
+
 # Columnas que se publican (lo mismo que ya devuelve /api/constancias/{cuit},
 # sin domicilio fiscal ni fecha de nacimiento)
 COLS_PUBLICAS = ["cuit", "arca_estado_cuit", "arca_tipo_persona", "arca_actividad_ppal",
@@ -309,15 +307,18 @@ def guardar_publico(df: pd.DataFrame) -> None:
     pub.to_csv(PUBLICO_CSV, index=False)
     log.info(f"Publicable: {PUBLICO_CSV.name} ({len(pub)} filas con datos de ARCA de {len(df)}, "
              f"sin domicilio ni fecha de nacimiento)")
+
+
 def marcar_ejecucion_ok() -> None:
-    """Registra que el proceso completó una corrida sana (ver comentario
-    junto a MARCA_EJECUCION). Se llama solo desde las dos salidas de main()
-    que representan una corrida sin fallas técnicas: "nada para consultar"
-    y "corrida completa sin abortar". NO se llama si fallan las
-    credenciales (sys.exit(2)) ni si la corrida se corta por errores
-    seguidos (abortada=True, sys.exit(3)): esos sí son fallas reales que
-    la alarma técnica debe seguir mostrando."""
+    """Registra que el proceso completó una corrida sana (con o sin CUITs
+    nuevos para consultar). Separado de arca_fecha_consulta a propósito:
+    ese campo es la fecha del DATO (cuándo se consultó CADA CUIT) y queda
+    congelado durante los días de cache_vigente; esto es la fecha de la
+    ÚLTIMA VEZ QUE EL PROCESO CORRIÓ BIEN, que es lo que /api/frescura
+    necesita para distinguir "no hay nada nuevo que consultar" de
+    "el job está roto"."""
     MARCA_EJECUCION.write_text(datetime.now().strftime("%Y-%m-%d"), encoding="utf-8")
+
 
 def main():
     if not INPUT_CSV.exists():
@@ -342,6 +343,7 @@ def main():
     if not a_consultar:
         log.info("Nada para consultar — constancias_arca.csv ya está al día.")
         guardar_publico(cache.drop(columns=["_cuit_norm"], errors="ignore"))
+        marcar_ejecucion_ok()
         return
 
     prod    = os.getenv("ARCA_PROD", "0") == "1"
@@ -382,6 +384,8 @@ def main():
     if abortada:
         log.error("Corrida cortada por errores seguidos (se guardó lo consultado antes del corte).")
         sys.exit(3)
+
+    marcar_ejecucion_ok()
 
     log.info(f"\n{'='*50}")
     log.info(f"Total en {OUT_CSV.name}: {len(df_out)}")
