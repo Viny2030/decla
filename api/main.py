@@ -15,6 +15,8 @@ from fastapi import FastAPI, HTTPException, Query, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 
+from api.red_pasos import armar_red
+
 BASE_DIR  = Path(__file__).resolve().parent.parent
 PROC_DIR  = BASE_DIR / "data" / "processed"
 FRONT_DIR = BASE_DIR / "frontend"
@@ -130,6 +132,11 @@ def dashboard():
     return "<h1>Monitor DDJJ</h1><p>Corré el pipeline para generar los datos.</p>"
 
 
+@app.get("/red", include_in_schema=False)
+def pagina_red():
+    return FileResponse(FRONT_DIR / "red_pasos.html", media_type="text/html")
+
+
 @app.get("/inocencia_overlay.js")
 def inocencia_overlay_js():
     p = FRONT_DIR / "inocencia_overlay.js"
@@ -164,6 +171,54 @@ def resumen():
 
 
 # ── Scoring Fase 3 — TODOS los registros ─────────────────────────────────
+
+@app.get("/frescura.js", include_in_schema=False)
+def frescura_js():
+    return FileResponse(FRONT_DIR / "frescura.js", media_type="application/javascript")
+
+
+@app.get("/api/frescura")
+def frescura():
+    """Ficha de frescura (formato común del ecosistema, ver frescura.py): de
+    dónde sale cada dato, qué período cubre, cuándo se cargó y si está atrasado."""
+    import re
+    from frescura import evaluar
+
+    # El ejercicio vigente y su fecha de consolidación están en la URL que descarga el ETL
+    etl = (BASE_DIR / "scripts" / "fase1_etl.py").read_text(encoding="utf-8")
+    m = re.search(r"declaraciones-juradas-(\d{4})-consolidado-al-(\d{4})(\d{2})(\d{2})", etl)
+    ejercicio, consolidado = (m.group(1), f"{m.group(2)}-{m.group(3)}-{m.group(4)}") if m else (None, None)
+    consulta = None
+    p = PROC_DIR / "constancias_arca_publico.csv"
+    if p.exists():
+        fechas = pd.read_csv(p, usecols=["arca_fecha_consulta"], dtype=str)["arca_fecha_consulta"].dropna()
+        consulta = fechas.max() if len(fechas) else None
+
+    # "ultima_carga" (reloj TÉCNICO: ¿corrió el proceso?) NO puede salir de
+    # max(arca_fecha_consulta): con ~53.000 CUIT, 8.000 por corrida y
+    # REFRESH_DIAS=15 en run_constancias.py, el padrón completo se barre en
+    # ~7 días y después quedan ~8 días en los que el job corre bien pero no
+    # tiene ningún CUIT nuevo para consultar (todo "cache_vigente"). En esos
+    # días max(arca_fecha_consulta) queda congelado y, si se lo usara acá,
+    # "constancias" aparecía como atrasado_tecnico aunque el proceso nunca
+    # falló. run_constancias.py ahora escribe constancias_ultima_ejecucion.txt
+    # cada vez que termina una corrida sana (con o sin CUITs nuevos), y eso es
+    # lo que mide si el job efectivamente se está ejecutando.
+    ultima_carga = None
+    p_ejec = PROC_DIR / "constancias_ultima_ejecucion.txt"
+    if p_ejec.exists():
+        ultima_carga = p_ejec.read_text(encoding="utf-8").strip() or None
+
+    return evaluar("decla", [
+        {"id": "ddjj", "dato": "Declaraciones juradas", "fuente": "Oficina Anticorrupción (datos.jus.gob.ar)",
+         "periodo": f"ejercicio {ejercicio}, consolidado al {consolidado}" if ejercicio else "sin dato",
+         "periodo_fin": consolidado, "ultima_carga": None,
+         "frecuencia": "la fuente publica por ejercicio", "max_dias_periodo": 545},
+        {"id": "constancias", "dato": "Constancias de inscripción", "fuente": "ARCA",
+         "periodo": f"consultadas hasta {consulta}" if consulta else "sin dato",
+         "ultima_carga": ultima_carga, "frecuencia": "diaria", "max_dias_carga": 3},
+    ])
+
 
 @app.get("/api/scoring")
 def scoring(
@@ -473,6 +528,14 @@ def judicial(
         ]
     provincias = sorted(df["provincia"].dropna().unique().tolist()) if "provincia" in df.columns else []
     return {"total": len(df), "provincias": provincias, "datos": _rec(df.head(limite))}
+
+
+# ── Red de pasos público-privado ─────────
+
+@app.get("/api/red-pasos")
+def red_pasos():
+    """Declaraciones por organismo y sector privado, sin personas ni empleadores."""
+    return armar_red(_csv("alertas_puertas_giratorias.csv"))
 
 
 # ── Grafo / ML ────────────────────────────────────────────────────────────
