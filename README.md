@@ -135,7 +135,7 @@ uvicorn api.main:app --reload --port 8000
 |--------|------|-------------|
 | GET | `/` | Dashboard |
 | GET | `/api/resumen` | KPIs generales |
-| GET | `/api/scoring` | Ranking Fase 3 |
+| GET | `/api/scoring` | Ranking Fase 3, paginado (`limite` hasta 5.000 y `offset`) |
 | GET | `/api/alertas` | Alertas Fase 2 |
 | GET | `/api/funcionario/{cuil}` | Perfil |
 | GET | `/api/historico/{cuit}` | Evolución 2022-2023-2024 (`scripts/historico_oa.py`) |
