@@ -222,10 +222,12 @@ def frescura():
 
 @app.get("/api/scoring")
 def scoring(
-    limite:    int           = Query(70000, ge=1, le=70000),
+    limite:    int           = Query(1000, ge=1, le=5000),
+    offset:    int           = Query(0, ge=0),
     nivel:     Optional[str] = Query(None),
     organismo: Optional[str] = Query(None),
 ):
+    """Ranking por riesgo, de a páginas: `total` es la cantidad que cumple los filtros."""
     df = _csv("scoring_riesgo.csv")
     if df.empty:
         raise HTTPException(404, "Sin datos. Corré el pipeline.")
@@ -233,8 +235,8 @@ def scoring(
         df = df[df["nivel_riesgo"] == nivel.upper()]
     if organismo and "organismo" in df.columns:
         df = df[df["organismo"].str.contains(organismo, case=False, na=False)]
-    df = df.sort_values("score_riesgo", ascending=False).head(limite)
-    return {"total": len(df), "datos": _rec(df)}
+    pagina = df.sort_values("score_riesgo", ascending=False).iloc[offset:offset + limite]
+    return {"total": len(df), "limite": limite, "offset": offset, "datos": _rec(pagina)}
 
 
 # ── Por poder del Estado ──────────────────────────────────────────────────
