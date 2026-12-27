@@ -34,9 +34,27 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET","PO
 
 # ── Helpers ───────────────────────────────────────────────────────────────
 
+def _palabras(texto) -> frozenset:
+    return frozenset(str(texto).upper().replace(",", " ").split())
+
+
+def _sin_nombre_propio(df: pd.DataFrame) -> pd.DataFrame:
+    """Algunas DDJJ traen en 'organismo' el nombre del propio declarante. Ese
+    campo queda vacio (organismo desconocido) para que no figure como tal."""
+    for col_nombre in ("funcionario_apellido_nombre", "nombre_funcionario"):
+        if "organismo" in df.columns and col_nombre in df.columns:
+            propio = [
+                isinstance(o, str) and isinstance(n, str) and _palabras(o) == _palabras(n)
+                for o, n in zip(df["organismo"], df[col_nombre])
+            ]
+            if any(propio):
+                df.loc[propio, "organismo"] = None
+    return df
+
+
 def _csv(nombre: str) -> pd.DataFrame:
     p = PROC_DIR / nombre
-    return pd.read_csv(p, low_memory=False) if p.exists() else pd.DataFrame()
+    return _sin_nombre_propio(pd.read_csv(p, low_memory=False)) if p.exists() else pd.DataFrame()
 
 
 def _rec(df: pd.DataFrame) -> list[dict]:
