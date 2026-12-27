@@ -383,7 +383,7 @@
     Los scores son indicadores algorítmicos de riesgo — no implican juicio legal ni determinación de responsabilidad.
     Datos amparados por <strong>Ley 27.275</strong> de Acceso a la Información Pública.
     Análisis basado en metodología de Fenómenos Corruptivos (Monteverde, 2019 · Dialnet).
-    Datos 2025 no disponibles (OA publica sept/oct 2026).
+    Último ejercicio disponible: 2024 (la OA todavía no publicó el 2025).
   </span>
 </div>
 
@@ -413,7 +413,7 @@
         <div class="chart-wrap"><canvas id="chart-eje-evol"></canvas></div>
       </div>
       <div class="card">
-        <div class="card-title">🔗 Score medio por organismo (top 6)</div>
+        <div class="card-title">🔗 Score medio por organismo (top 6, con 10 o más declarantes)</div>
         <div class="chart-wrap"><canvas id="chart-eje-rupturas"></canvas></div>
       </div>
     </div>
@@ -461,7 +461,7 @@
     <div class="card">
       <div class="card-title">🏛️ Ranking de Legisladores</div>
       <div class="filters">
-        <input id="busq-leg" placeholder="🔍  Buscar nombre, bloque…" oninput="filtrar('leg')">
+        <input id="busq-leg" placeholder="🔍  Buscar nombre…" oninput="filtrar('leg')">
         <select id="camara-leg" onchange="filtrar('leg')">
           <option value="">Diputados + Senadores</option>
           <option value="D">Diputados</option><option value="S">Senadores</option>
@@ -475,7 +475,7 @@
         <table id="tabla-leg">
           <thead>
             <tr>
-              <th>#</th><th>Legislador/a</th><th>Cámara</th><th>Bloque</th>
+              <th>#</th><th>Legislador/a</th><th>Cámara</th>
               <th class="text-right">Bienes finales (ARS)</th><th class="text-right">Equiv. (USD)</th><th class="text-right">Variación</th>
               <th class="text-right">Score</th><th>Nivel</th><th></th>
             </tr>
@@ -552,7 +552,7 @@
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">📋 Legislativo</div>
-          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Diputados y senadores nacionales, con score por bloque y cámara.</div>
+          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Diputados y senadores nacionales, con score por cámara.</div>
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">⚖️ Judicial</div>
@@ -585,17 +585,17 @@
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">📈 Gráficos</div>
           <div style="font-size:.72rem;color:#8090b0;line-height:1.6">
-            <strong style="color:#c8d0e0">Ejecutivo:</strong> distribución por nivel de riesgo · evolución del patrimonio medio (USD) por año · score de riesgo promedio por organismo (Top 6).<br>
+            <strong style="color:#c8d0e0">Ejecutivo:</strong> distribución por nivel de riesgo · evolución del patrimonio medio (USD) por año · score de riesgo promedio por organismo (Top 6, entre los que tienen 10 o más declarantes).<br>
             <strong style="color:#c8d0e0">Legislativo:</strong> score medio por cámara (Diputados/Senadores) · distribución patrimonial (USD).
           </div>
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">🔍 Filtros</div>
-          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Búsqueda por nombre/organismo/bloque, nivel de riesgo (CRÍTICO/ALTO/MEDIO/BAJO), año (Ejecutivo) o cámara (Legislativo). El ranking muestra hasta 200 registros, ordenados por score descendente.</div>
+          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Búsqueda por nombre/organismo, nivel de riesgo (CRÍTICO/ALTO/MEDIO/BAJO), año (Ejecutivo) o cámara (Legislativo). El ranking muestra hasta 200 registros, ordenados por score descendente.</div>
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">📋 Columnas de la tabla</div>
-          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Funcionario · organismo/bloque · cargo · bienes finales (ARS) · equivalente (USD) · variación vs. año anterior · score · nivel · botón "Ver →" a la ficha individual.</div>
+          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Funcionario · organismo o cámara · cargo (Ejecutivo) · bienes finales (ARS) · equivalente (USD) · variación vs. año anterior · score · nivel · botón "Ver →" a la ficha individual.</div>
         </div>
       </div>
 
@@ -732,7 +732,7 @@
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:8px;padding:18px">
           <div style="font-size:.8rem;font-weight:700;color:#7aaeff;margin-bottom:10px">🔍 Buscar y filtrar</div>
           <p style="font-size:.78rem;color:#8090b0;line-height:1.7">
-            La barra de búsqueda encuentra funcionarios por nombre u organismo/bloque en tiempo real,
+            La barra de búsqueda encuentra funcionarios por nombre u organismo en tiempo real,
             combinable con los filtros de nivel de riesgo y año/cámara.
           </p>
         </div>
@@ -830,7 +830,7 @@
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">📋 Legislative</div>
-          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">National deputies and senators, with scores by bloc and chamber.</div>
+          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">National deputies and senators, with scores by chamber.</div>
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">⚖️ Judicial</div>
@@ -863,17 +863,17 @@
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">📈 Charts</div>
           <div style="font-size:.72rem;color:#8090b0;line-height:1.6">
-            <strong style="color:#c8d0e0">Executive:</strong> distribution by risk level · average net worth (USD) by year · average risk score by agency (Top 6).<br>
+            <strong style="color:#c8d0e0">Executive:</strong> distribution by risk level · average net worth (USD) by year · average risk score by agency (Top 6, among those with 10 or more filers).<br>
             <strong style="color:#c8d0e0">Legislative:</strong> average score by chamber (Deputies/Senators) · net worth distribution (USD).
           </div>
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">🔍 Filters</div>
-          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Search by name/agency/bloc, risk level (CRÍTICO/ALTO/MEDIO/BAJO = critical/high/medium/low), year (Executive) or chamber (Legislative). The ranking shows up to 200 records, sorted by descending score.</div>
+          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Search by name/agency, risk level (CRÍTICO/ALTO/MEDIO/BAJO = critical/high/medium/low), year (Executive) or chamber (Legislative). The ranking shows up to 200 records, sorted by descending score.</div>
         </div>
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:6px;padding:12px 14px">
           <div style="font-size:.75rem;font-weight:600;color:#c8d0e0;margin-bottom:4px">📋 Table columns</div>
-          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Official · agency/bloc · position · final assets (ARS) · equivalent (USD) · change vs. previous year · score · level · "Ver →" (View) button to the individual profile.</div>
+          <div style="font-size:.72rem;color:#8090b0;line-height:1.6">Official · agency or chamber · position (Executive) · final assets (ARS) · equivalent (USD) · change vs. previous year · score · level · "Ver →" (View) button to the individual profile.</div>
         </div>
       </div>
 
@@ -1009,7 +1009,7 @@
         <div style="background:#0f1620;border:1px solid #1e2535;border-radius:8px;padding:18px">
           <div style="font-size:.8rem;font-weight:700;color:#7aaeff;margin-bottom:10px">🔍 Search and filter</div>
           <p style="font-size:.78rem;color:#8090b0;line-height:1.7">
-            The search bar finds officials by name or agency/bloc in real time,
+            The search bar finds officials by name or agency in real time,
             and can be combined with the risk level and year/chamber filters.
           </p>
         </div>
@@ -1699,10 +1699,11 @@ function renderChartsEje() {
   // score_riesgo es el campo real (score_total sólo existía en los datos de ejemplo)
   d.forEach(r => { if (r.organismo) orgScores[r.organismo] = (orgScores[r.organismo] || []).concat(r.score_riesgo ?? 0); });
   const top6 = Object.entries(orgScores)
+    .filter(([,v]) => v.length >= 10)
     .map(([k,v]) => [k, v.reduce((a,b)=>a+b,0)/v.length])
     .sort((a,b)=>b[1]-a[1]).slice(0,6);
   mkChart('chart-eje-rupturas', 'bar',
-    top6.map(([k])=>k.substring(0,20)),
+    top6.map(([k])=>k.length > 34 ? k.substring(0,33) + '…' : k),
     [{ label: 'Score medio', data: top6.map(([,v])=>v.toFixed(1)),
        backgroundColor: top6.map(([,v]) => v>=70?'#e63946':v>=45?'#ff6b35':v>=20?'#ffd060':'#2ec27e'),
        borderRadius: 4 }],
@@ -1765,7 +1766,7 @@ function renderChartsJud() {
   const cArr = Object.entries(camaras).sort((a,b)=>b[1]-a[1]).slice(0,8);
 
   mkChart('chart-jud-fuero', 'doughnut',
-    cArr.map(([k])=>k.substring(0,28)),
+    cArr.map(([k])=>camaraCorta(k).substring(0,40)),
     [{ data: cArr.map(([,v])=>v),
        backgroundColor: ['#3b6fff','#00d4aa','#ff6b35','#e63946','#ffd060','#a78bfa','#60a5fa','#f472b6'],
        borderWidth: 0 }],
@@ -1797,6 +1798,15 @@ function renderChartsJud() {
   });
 }
 
+// "Cámara Nacional de Apelaciones en lo Civil" -> "CNA en lo Civil"
+function camaraCorta(n) {
+  return String(n)
+    .replace(/^C[áa]mara Nacional de Apelaci[óo]n(es)?/i, 'CNA')
+    .replace(/^C[áa]mara Federal de Apelaci[óo]n(es)?/i, 'CFA')
+    .replace(/^C[áa]mara Nacional de Casaci[óo]n/i, 'CNC')
+    .replace(/^C[áa]mara Federal de Casaci[óo]n/i, 'CFC');
+}
+
 // ── Render tabla ───────────────────────────────────────────────────────────
 function renderTabla(poder) {
   const d = FILT[poder];
@@ -1819,7 +1829,7 @@ function renderTabla(poder) {
     tb.innerHTML = d.slice(0, 200).map((r, i) => `<tr>
       <td class="mono text-muted">${i + 1}</td>
       <td><strong>${(r.nombre || '—').substring(0, 35)}</strong></td>
-      <td class="text-muted">${(r.camara || r.organismo || '—').toString().substring(0, 25)}</td>
+      <td class="text-muted">${camaraCorta((r.camara || r.organismo || '—').toString()).substring(0, 40)}</td>
       <td class="text-muted">${(r.cargo || '—').toString().substring(0, 22)}</td>
       <td class="text-right mono">${nd}</td>
       <td class="text-right mono">${nd}</td>
@@ -1870,7 +1880,7 @@ function renderTabla(poder) {
       <td class="mono text-muted">${i + 1}</td>
       <td><strong>${(r.funcionario_apellido_nombre || r.nombre_completo || r.apellido_nombre || '—').substring(0, 35)}</strong></td>
       <td class="text-muted">${col2val}</td>
-      <td class="text-muted">${(r[col3] || '—').toString().substring(0, 22)}</td>
+      ${poder === 'leg' ? '' : `<td class="text-muted">${(r[col3] || '—').toString().substring(0, 22)}</td>`}
       <td class="text-right mono" title="Pesos argentinos — fuente DDJJ OA">${fmtARS(arsVal)}</td>
       <td class="text-right mono" title="Dólares — TC oficial BCRA">${fmtUSD(usdVal)}</td>
       <td class="text-right">${varHtml}</td>
