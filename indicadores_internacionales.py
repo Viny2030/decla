@@ -462,7 +462,7 @@ def resumen_json(df: pd.DataFrame) -> dict:
             "ti_velocidad_bm":       f"{TI_VELOCIDAD_BM}× ingreso/año (CPI<40)",
             "fuentes": {
                 "FATF":  "https://www.fatf-gafi.org/en/topics/high-risk-jurisdictions.html",
-                "WB":    "https://info.worldbank.org/governance/wgi/",
+                "WB":    "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
                 "TI":    "https://www.transparency.org/en/cpi/2023",
                 "OCDE":  "https://www.oecd.org/gov/ethics/recommendation-public-integrity/",
             },

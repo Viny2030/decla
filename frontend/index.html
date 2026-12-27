@@ -1193,7 +1193,7 @@
         A3 (efectivo), A4 (jurisdicciones), D2 (conflicto) y D3 (puertas) tienen score 0 por falta de datos en los CSV públicos de la OA.
         Los 12 indicadores tienen datos: el score internacional usa los pesos completos (100/100).
         Fuentes: <a href="https://www.fatf-gafi.org" target="_blank" style="color:#7aaeff">FATF</a> ·
-        <a href="https://info.worldbank.org/governance/wgi/" target="_blank" style="color:#7aaeff">WB WGI</a> ·
+        <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators" target="_blank" style="color:#7aaeff">WB WGI</a> ·
         <a href="https://www.transparency.org/en/cpi/2025" target="_blank" style="color:#7aaeff">TI CPI</a> ·
         <a href="https://www.oecd.org/gov/ethics/" target="_blank" style="color:#7aaeff">OCDE PAI</a>
       </div>
@@ -1734,7 +1734,8 @@ function renderChartsLeg() {
   const buckets = [0,0,0,0,0];
   const labs = ['<$50K', '$50-200K', '$200-500K', '$500K-1M', '>$1M'];
   d.forEach(r => {
-    const p = r.patrimonio_usd || 0;
+    const p = r.pn_actual ?? r.patrimonio_usd;
+    if (p == null) return;   // sin dato: no se cuenta como patrimonio bajo
     if (p < 50000) buckets[0]++;
     else if (p < 200000) buckets[1]++;
     else if (p < 500000) buckets[2]++;

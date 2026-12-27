@@ -205,7 +205,7 @@ panels = '''
         A3 (efectivo), A4 (jurisdicciones), D2 (conflicto) y D3 (puertas) tienen score 0 por falta de datos en los CSV públicos de la OA.
         El score internacional se renormaliza sobre los pesos disponibles (actualmente 50/100) para que el resultado sea comparable.
         Fuentes: <a href="https://www.fatf-gafi.org" target="_blank" style="color:#7aaeff">FATF</a> ·
-        <a href="https://info.worldbank.org/governance/wgi/" target="_blank" style="color:#7aaeff">WB WGI</a> ·
+        <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators" target="_blank" style="color:#7aaeff">WB WGI</a> ·
         <a href="https://www.transparency.org/en/cpi/2023" target="_blank" style="color:#7aaeff">TI CPI</a> ·
         <a href="https://www.oecd.org/gov/ethics/" target="_blank" style="color:#7aaeff">OCDE PAI</a>
       </div>

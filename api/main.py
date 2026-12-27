@@ -648,7 +648,7 @@ def contexto_lac():
         # mejor de América Latina Uruguay 73; peor Venezuela 10.
         "argentina": {"cpi_ti":36,"cpi_ti_anio":2025,"wb_cci_percentil":43.8,"fatf_estado":"No integra la lista gris del GAFI (salió en 2014)","ocde_miembro":False,"ocde_adherente_pac":True},
         "referencia_lac": {"cpi_promedio_americas":42,"wb_cci_percentil_lac":49.3,"mejor_cpi_lac":{"pais":"Uruguay","cpi":73},"peor_cpi_lac":{"pais":"Venezuela","cpi":10}},
-        "fuentes": {"FATF":"https://www.fatf-gafi.org","WB":"https://info.worldbank.org/governance/wgi/","TI":"https://www.transparency.org/en/cpi/2025","OCDE":"https://www.oecd.org/gov/ethics/"},
+        "fuentes": {"FATF":"https://www.fatf-gafi.org","WB":"https://www.worldbank.org/en/publication/worldwide-governance-indicators","TI":"https://www.transparency.org/en/cpi/2025","OCDE":"https://www.oecd.org/gov/ethics/"},
     }
 
 
