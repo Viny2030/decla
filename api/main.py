@@ -195,6 +195,11 @@ def frescura_js():
     return FileResponse(FRONT_DIR / "frescura.js", media_type="application/javascript")
 
 
+@app.get("/i18n.js", include_in_schema=False)
+def i18n_js():
+    return FileResponse(FRONT_DIR / "i18n.js", media_type="application/javascript")
+
+
 @app.get("/api/frescura")
 def frescura():
     """Ficha de frescura (formato común del ecosistema, ver frescura.py): de
