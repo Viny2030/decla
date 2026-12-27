@@ -379,11 +379,11 @@
 <div class="disclaimer">
   <span>⚠️</span>
   <span>
-    <strong>Herramienta académica.</strong>
+    <span class="av-es"><strong>Herramienta académica.</strong>
     Los scores son indicadores algorítmicos de riesgo — no implican juicio legal ni determinación de responsabilidad.
     Datos amparados por <strong>Ley 27.275</strong> de Acceso a la Información Pública.
     Análisis basado en metodología de Fenómenos Corruptivos (Monteverde, 2019 · Dialnet).
-    Último ejercicio disponible: 2024 (la OA todavía no publicó el 2025).
+    Último ejercicio disponible: 2024 (la OA todavía no publicó el 2025).</span><span class="av-en" lang="en" hidden><strong>Academic tool.</strong> Scores are algorithmic risk indicators — they imply no legal judgement or finding of liability. Data covered by <strong>Law 27.275</strong> on Access to Public Information. Analysis based on the methodology of Corrupt Phenomena (Monteverde, 2019 · Dialnet). Latest year available: 2024 (the Anti-Corruption Office has not published 2025 yet).</span>
   </span>
 </div>
 
@@ -1324,36 +1324,36 @@
   <div style="background:#0a0d14;border-top:1px solid var(--border);padding:20px 28px">
     <div style="max-width:1200px;margin:0 auto">
       <div style="font-size:.72rem;font-weight:700;color:#7aaeff;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">
-        ⚖️ Marco Legal y Transparencia
+        <span class="av-es">⚖️ Marco Legal y Transparencia</span><span class="av-en" lang="en" hidden>⚖️ Legal framework and transparency</span>
       </div>
       <div style="font-size:.69rem;color:#4a5a70;line-height:1.7;columns:2;column-gap:40px">
         <p style="margin-bottom:8px">
-          Los datos publicados en este portal provienen exclusivamente de fuentes oficiales del Estado argentino.
+          <span class="av-es">Los datos publicados en este portal provienen exclusivamente de fuentes oficiales del Estado argentino.
           Su reutilización está amparada por la <strong style="color:#5a7a90">Ley 27.275 de Acceso a la Información Pública</strong>,
           que obliga a los organismos públicos a publicar activamente la información que producen, obtienen, transforman
           o controlan, y por el <strong style="color:#5a7a90">Decreto 1172/2003</strong> sobre libre acceso a la información
-          pública en el Poder Ejecutivo Nacional.
+          pública en el Poder Ejecutivo Nacional.</span><span class="av-en" lang="en" hidden>The data published on this portal come exclusively from official sources of the Argentine State. Their reuse is protected by <strong style="color:#5a7a90">Law 27.275 on Access to Public Information</strong>, which requires public bodies to actively publish the information they produce, obtain, transform or control, and by <strong style="color:#5a7a90">Decree 1172/2003</strong> on free access to public information in the national Executive Branch.</span>
         </p>
         <p style="margin-bottom:8px">
-          En relación con la <strong style="color:#5a7a90">Ley 25.326 de Protección de Datos Personales</strong>, este portal
+          <span class="av-es">En relación con la <strong style="color:#5a7a90">Ley 25.326 de Protección de Datos Personales</strong>, este portal
           procesa únicamente información de funcionarios públicos en ejercicio de sus funciones, excluida del ámbito de
           protección individual conforme al art. 2 de dicha ley y a la doctrina consolidada de la Agencia de Acceso a
           la Información Pública (AAIP). Los datos curriculares de magistrados corresponden a declaración obligatoria
           ante el Consejo de la Magistratura (Ley 27.275, art. 16). Los CUIT de personas jurídicas son datos fiscales
-          públicos no alcanzados por la Ley 25.326.
+          públicos no alcanzados por la Ley 25.326.</span><span class="av-en" lang="en" hidden>Regarding <strong style="color:#5a7a90">Law 25.326 on Personal Data Protection</strong>, this portal processes only information about public officials in the exercise of their duties, which is excluded from individual protection under art. 2 of that law and the settled doctrine of the Agency for Access to Public Information (AAIP). Judges' curricular data come from a mandatory statement filed with the Council of the Magistracy (Law 27.275, art. 16). The tax IDs (CUIT) of legal entities are public tax data not covered by Law 25.326.</span>
         </p>
         <p style="margin-bottom:8px">
-          Las sanciones internacionales exhibidas corresponden a resoluciones firmes de organismos judiciales o
+          <span class="av-es">Las sanciones internacionales exhibidas corresponden a resoluciones firmes de organismos judiciales o
           regulatorios extranjeros de acceso público (DOJ · SFO · PNF · OCDE · Banco Mundial). Su cruce con el
           registro COMPR.AR tiene exclusivamente fines de análisis de riesgo académico y no implica imputación
-          de responsabilidad en jurisdicción argentina.
+          de responsabilidad en jurisdicción argentina.</span><span class="av-en" lang="en" hidden>The international sanctions shown are final rulings of foreign judicial or regulatory bodies that are publicly accessible (DOJ · SFO · PNF · OECD · World Bank). Cross-checking them against the COMPR.AR registry is solely for academic risk analysis and implies no attribution of liability under Argentine jurisdiction.</span>
         </p>
         <p>
-          Los indicadores, índices y alertas son el resultado de análisis algorítmico sobre datos oficiales y
+          <span class="av-es">Los indicadores, índices y alertas son el resultado de análisis algorítmico sobre datos oficiales y
           <strong style="color:#5a7a90">no constituyen imputaciones, acusaciones ni determinaciones de responsabilidad</strong>
           penal, civil o administrativa. No reemplazan los mecanismos formales de control del Estado
           (AGN · SIGEN · Ministerio Público Fiscal).
-          Para consultas sobre el tratamiento de datos:
+          Para consultas sobre el tratamiento de datos:</span><span class="av-en" lang="en" hidden>The indicators, indices and alerts result from algorithmic analysis of official data and <strong style="color:#5a7a90">do not constitute charges, accusations or findings of criminal, civil or administrative liability</strong>. They do not replace the State's formal oversight mechanisms (AGN · SIGEN · Public Prosecutor's Office). For questions about data processing:</span>
           <a href="mailto:vhmonte@retina.ar" style="color:#7aaeff">vhmonte@retina.ar</a>
         </p>
       </div>
@@ -2342,6 +2342,7 @@ function setManualLang(lang) {
   document.getElementById('manual-en').style.display = lang === 'en' ? '' : 'none';
   document.getElementById('manual-titulo').textContent = lang === 'en' ? '📖 Full manual — Monitor DDJJ' : '📖 Manual completo — Monitor DDJJ';
   document.querySelectorAll('.manual-lang').forEach(b => b.classList.toggle('activo', b.dataset.lang === lang));
+  for (const l of ['es', 'en']) document.querySelectorAll('.av-' + l).forEach(e => e.hidden = l !== (lang === 'en' ? 'en' : 'es'));
   try { localStorage.setItem('manualLang', lang); } catch (e) {}
 }
 try { if (localStorage.getItem('manualLang') === 'en' || new URLSearchParams(location.search).get('lang') === 'en') setManualLang('en'); } catch (e) {}
