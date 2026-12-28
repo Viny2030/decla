@@ -408,6 +408,19 @@
     return txt.match(/^\s*/)[0] + en + txt.match(/\s*$/)[0];
   }
 
+  // Números escritos a la argentina → formato inglés (28.975 → 28,975 · 12,5% → 12.5%).
+  // Lo que ya está en formato inglés (1,234) no se toca.
+  const numeros = t => t
+    .replace(/(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?(?!\d|[.,]\d)/g, n => n.replace(/[.,]/g, c => c === '.' ? ',' : '.'))
+    .replace(/(?<![\d.,])(\d+),(\d{1,2}|\d{4,})(?!\d|,\d)/g, '$1.$2');
+  const aIngles = txt => {
+    const en = traducir(txt);
+    if (txt[0] === '[') {
+      try { return JSON.stringify(JSON.parse(en).map(x => typeof x === 'string' ? numeros(x) : x)); } catch (e) {}
+    }
+    return numeros(en);
+  };
+
   const fuera = el => !el || el.closest('script,style,[data-no-i18n]' + (CFG.excluir ? ',' + CFG.excluir : ''));
 
   function campo(obj, clave, leer, escribir) {
@@ -415,7 +428,7 @@
     const actual = leer();
     // Si la página reescribió el texto, ese es el nuevo original
     if (!guardados[clave] || (actual !== guardados[clave].es && actual !== guardados[clave].en))
-      guardados[clave] = { es: actual, en: traducir(actual) };
+      guardados[clave] = { es: actual, en: aIngles(actual) };
     originales.set(obj, guardados);
     const nuevo = guardados[clave][lang];
     if (nuevo !== actual) escribir(nuevo);
