@@ -445,6 +445,20 @@
     n.childNodes.forEach(nodo);
   }
 
+  // Texto dibujado en canvas (ejes, globos y rótulos de los gráficos): no pasa por el DOM
+  const pincel = window.CanvasRenderingContext2D && window.CanvasRenderingContext2D.prototype;
+  if (pincel) {
+    const pintar = pincel.fillText;
+    const hechos = new Map();
+    pincel.fillText = function (t, ...resto) {
+      if (lang === 'en' && typeof t === 'string' && !fuera(this.canvas)) {
+        if (!hechos.has(t)) hechos.set(t, aIngles(t).replace(/\bbillones\b|\bbill\.(?!\w)/g, 'trillion'));
+        t = hechos.get(t);
+      }
+      return pintar.call(this, t, ...resto);
+    };
+  }
+
   // Los gráficos en canvas: se traducen las etiquetas antes de cada dibujo
   if (window.Chart) Chart.register({
     id: 'i18n',
